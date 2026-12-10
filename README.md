@@ -25,8 +25,8 @@ It is plain HTML, CSS and JavaScript modules, with no framework, no build step a
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/menu-book.jpg" alt="An open menu book on the China page, with a wok photo opposite">
-      <p><b>Open the menu book.</b> The pages turn as you scroll, with a chapter for each kitchen, desserts and the bar.</p>
+      <img src="docs/screenshots/menu-book.jpg" alt="A leather-bound menu book with the China page bending as it turns">
+      <p><b>Open the menu book.</b> A leather-bound carte whose pages bend as they turn. Scroll, drag a page, tap it or use the arrow keys. There is a chapter for each kitchen, desserts and the bar.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/screenshots/tasting.jpg" alt="The seven-course tasting menu card">
@@ -74,7 +74,7 @@ It is plain HTML, CSS and JavaScript modules, with no framework, no build step a
 | **Dining at KORA** | Nine photo strips that open on hover, or on scroll and tap on phones. |
 | **Sky Bar** | Scrolling down slides the cocktail cards sideways under a gold ribbon. |
 | **Offers** | A slider with arrows, dots, swipe and autoplay. |
-| **Menu book** | A book whose pages turn as you scroll, with chapter tabs. Phones get one large page. |
+| **Menu book** | A book whose pages bend as they turn, with scroll, drag, tap, arrow keys, chapter tabs and previous/next buttons. It sizes itself to the screen: a spread on laptops and tablets, one tall page on phones. A long page sets its type a little smaller rather than cut a line off. |
 | **Tasting menu** | Seven courses, GH₵ 1,200 per guest, wine pairing GH₵ 650. |
 | **Fire & Flame** | Drag to wipe between the wok station and the wood-fired oven. |
 | **Nights** | An endless strip of the bar's weekly nights. |
@@ -108,7 +108,7 @@ index.html            the page (one file, every section)
 css/                  base tokens and type, then one file per area (hero, sections, booking, maison)
 js/main.js            starts each section on its own, so one failure never blanks the page
 js/sections/          one module per section: hero, turntable, booking, gift, tasting, welcome...
-js/lib/               pure logic with tests: hours, money, orders, booking rules, reservation, gift codes
+js/lib/               pure logic with tests: hours, money, orders, booking rules, reservation, gift codes, book sizing and page turns
 js/i18n.js, js/i18n/  language choice, translations and French content
 scripts/              local server, photo download, optional image generation
 tests/                Node test runner, no dependencies

@@ -220,8 +220,16 @@
           <p class="kicker kicker--light" lang="fr">La Carte</p>
           <h2 id="menu-title" class="display display--light" data-i18n="menu.title">Open the book.</h2>
         </header>
-        <div class="book" data-book-stage><div class="book__inner" data-book-inner></div></div>
-        <nav class="chips" data-book-chips aria-label="Menu chapters" data-i18n-attr="aria-label:menu.chapters"></nav>
+        <div class="menu-book__stage" data-book-stage>
+          <div class="book" data-book-object tabindex="0" role="group" aria-label="The menu as a book. Turn the pages with the arrow keys, a tap or a swipe." data-i18n-attr="aria-label:menu.book">
+            <div class="book__inner" data-book-inner></div>
+          </div>
+        </div>
+        <div class="menu-book__controls">
+          <button class="round-btn" type="button" aria-label="Previous page" data-i18n-attr="aria-label:menu.prev" data-book-prev>←</button>
+          <nav class="chips" data-book-chips aria-label="Menu chapters" data-i18n-attr="aria-label:menu.chapters"></nav>
+          <button class="round-btn" type="button" aria-label="Next page" data-i18n-attr="aria-label:menu.next" data-book-next>→</button>
+        </div>
       </div>
     </section>
 
