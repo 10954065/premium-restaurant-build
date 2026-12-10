@@ -1,0 +1,15 @@
+{
+  "name": "kora-accra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KORA — World Kitchen & Sky Bar. A fictional premium restaurant demo site by Sunleon Router Enterprise.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "coverage": "node --test --experimental-test-coverage tests/",
+    "dev": "node scripts/serve.mjs",
+    "images": "node scripts/generate-images.mjs",
+    "images:list": "node scripts/generate-images.mjs --dry-run",
+    "photos": "node scripts/fetch-photos.mjs"
+  }
+}

@@ -1,0 +1,136 @@
+/* Kitchen, combos, dining strips, cocktail reel, offers. */
+
+/* ---------- Kitchen ---------- */
+.kitchen { position: relative; isolation: isolate; height: max(88svh, 620px); overflow: hidden; display: grid; align-items: end; }
+.kitchen__media { position: absolute; inset: 0; z-index: -2; }
+.kitchen__media > img { animation: kenburns 26s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes kenburns { from { transform: scale(1.06); } to { transform: scale(1.2) translate(-2%, 1%); } }
+.kitchen::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15, 13, 11, 0.35), rgba(15, 13, 11, 0.15) 40%, rgba(15, 13, 11, 0.92)); }
+.kitchen__overlay { padding: 0 var(--gutter) clamp(3rem, 8vh, 5.5rem); max-width: 1320px; width: 100%; margin: 0 auto; }
+.kitchen__overlay .display { max-width: 15ch; margin-bottom: 2.2rem; font-weight: 300; font-size: clamp(2.6rem, 1.2rem + 4.6vw, 6rem); }
+.embers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; mix-blend-mode: screen; }
+
+/* ---------- Combos ---------- */
+.combos { background: var(--ink); padding-top: clamp(3rem, 6vw, 5rem); }
+.combos__grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.8rem, 1.6vw, 1.4rem); }
+.combo { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; background: var(--night-2); border: 1px solid rgba(201, 162, 90, 0.22); transition: transform var(--dur) var(--ease-out), border-color var(--dur); }
+.combo:nth-child(even) { transform: translateY(2.4rem); }
+.combo:hover { transform: translateY(-6px); border-color: rgba(201, 162, 90, 0.6); }
+.combo:nth-child(even):hover { transform: translateY(calc(2.4rem - 6px)); }
+.combo__media { aspect-ratio: 4 / 3.2; }
+.combo__media > img { transition: transform 1.2s var(--ease-out); }
+.combo:hover .combo__media > img { transform: scale(1.06); }
+.combo__tag { position: absolute; top: 14px; left: 14px; padding: 0.3rem 0.8rem; border: 1px solid rgba(230, 200, 138, 0.7); background: rgba(15, 13, 11, 0.72); color: var(--gold-2); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; }
+.combo__body { padding: 1.4rem 1.4rem 1.6rem; text-align: center; display: grid; gap: 0.45rem; flex: 1; }
+.combo__rating { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.3em; }
+.combo__title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 400; line-height: 1.05; }
+.combo__note { color: var(--text-dim); font-style: italic; font-size: 0.98rem; }
+.combo__price { display: flex; align-items: baseline; justify-content: center; gap: 0.7rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.9rem; border-top: 1px solid rgba(201, 162, 90, 0.2); font-variant-numeric: lining-nums; }
+.combo__price b { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; color: var(--gold-2); }
+.combo__price s { color: var(--text-dim); font-size: 0.85rem; }
+.combo__save { font-style: italic; font-size: 0.92rem; color: var(--gold); }
+
+/* ---------- Dining strips ---------- */
+.spaces { background: var(--ivory); color: var(--text-dark); padding-top: calc(var(--space-section) + 2.4rem); }
+.strips { max-width: 1320px; margin: 0 auto; display: flex; gap: 10px; height: clamp(440px, 68vh, 640px); }
+.strip {
+  position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-radius: var(--radius-md); overflow: hidden; text-align: left; color: var(--text);
+  transition: flex-grow 800ms var(--ease-out);
+}
+.strip.is-open { flex-grow: 7; }
+.strip > .media { position: absolute; inset: 0; }
+.strip > .media > img { transition: transform 1.4s var(--ease-out); transform: scale(1.12); }
+.strip.is-open > .media > img { transform: scale(1); }
+.strip::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(15, 13, 11, 0.85)); }
+.strip__label { position: absolute; z-index: 1; left: 50%; bottom: 1.2rem; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; white-space: nowrap; font-size: 0.74rem; font-weight: 500; letter-spacing: var(--caps); text-transform: uppercase; transition: opacity var(--dur); }
+.strip__info { position: absolute; z-index: 1; left: 1.6rem; right: 1.6rem; bottom: 1.5rem; opacity: 0; transform: translateY(16px); transition: opacity var(--dur) 120ms, transform var(--dur) var(--ease-out) 120ms; }
+.strip .img-missing::after { content: none; }
+.strip__info > span { display: block; }
+.strip__num { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; letter-spacing: 0.06em; color: var(--gold-2); }
+.strip__name { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.02; white-space: nowrap; }
+.strip__note { color: var(--text-dim); font-style: italic; font-size: 1rem; }
+.strip.is-open .strip__label { opacity: 0; }
+.strip.is-open .strip__info { opacity: 1; transform: none; }
+
+/* ---------- Cocktail reel ---------- */
+.reel { position: relative; background: #120d0a; }
+.reel__pin {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background:
+    radial-gradient(50% 60% at 80% 20%, rgba(140, 43, 59, 0.3), transparent 70%),
+    radial-gradient(40% 50% at 10% 90%, rgba(201, 162, 90, 0.18), transparent 70%);
+}
+.reel__pin::before { /* cards slide behind the headline column */
+  content: ''; position: absolute; inset: 0 auto 0 0; z-index: 2; width: min(46vw, 660px); pointer-events: none;
+  background: linear-gradient(90deg, #120d0a 58%, rgba(18, 13, 10, 0));
+}
+.reel__head { position: absolute; top: clamp(6rem, 13vh, 8rem); left: var(--gutter); z-index: 3; }
+.reel__title { font-family: var(--font-display); font-weight: 300; font-size: clamp(3rem, 1rem + 6vw, 7rem); line-height: 0.85; letter-spacing: -0.02em; }
+.reel__title em { color: var(--gold-2); }
+.reel__caret { display: inline-block; width: 1px; height: 0.75em; margin-left: 4px; background: var(--gold); animation: blink 1s steps(1) infinite; vertical-align: -0.05em; }
+@keyframes blink { 50% { opacity: 0; } }
+.reel__track { position: absolute; left: 0; top: 50%; display: flex; gap: clamp(1rem, 2vw, 1.8rem); padding-left: max(42vw, 480px); padding-right: 8vw; --reel-y: -42%; transform: translate3d(0, var(--reel-y), 0); will-change: transform; }
+.drink {
+  position: relative; flex: none; width: clamp(240px, 22vw, 320px);
+  transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 100%;
+}
+.drink:nth-child(even) { transform: rotate(calc(var(--tilt, 0deg) * -0.6)) translateY(1.6rem); }
+.drink__num { position: absolute; top: -0.48em; left: 0.1em; z-index: 2; font-family: var(--font-display); font-style: italic; font-size: clamp(4rem, 7vw, 6.4rem); font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; color: transparent; -webkit-text-stroke: 1px var(--gold-2); }
+.drink__media { aspect-ratio: 3 / 4; border-radius: 160px 160px var(--radius-md) var(--radius-md); box-shadow: inset 0 0 0 1px rgba(230, 200, 138, 0.35); }
+.drink__media::after { content: ''; position: absolute; inset: 8px; border-radius: 152px 152px 1px 1px; border: 1px solid rgba(230, 200, 138, 0.35); pointer-events: none; } /* an arched Parisian window frame */
+.drink__body { padding: 1rem 0.3rem 0; }
+.drink__name { font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; line-height: 1.05; }
+.drink__notes { color: var(--text-dim); font-style: italic; font-size: 0.98rem; }
+.drink__price { color: var(--gold-2); font-family: var(--font-display); font-size: 1.15rem; font-variant-numeric: lining-nums; margin-top: 0.3rem; }
+.reel__progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(5.5rem, 12vh, 7rem); z-index: 3; display: flex; align-items: center; gap: 1.2rem; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; letter-spacing: 0.08em; }
+.reel__bar { flex: 1; height: 1px; background: var(--line-light); max-width: 420px; }
+.reel__bar i { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+.ribbon { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(70px, 10vh, 110px); z-index: 4; overflow: visible; }
+.ribbon__band { fill: var(--ink); stroke: var(--gold); stroke-width: 1; }
+.ribbon text { font-family: var(--font-display); font-style: italic; font-size: 30px; font-weight: 400; letter-spacing: 3px; fill: var(--gold-2); dominant-baseline: middle; }
+
+/* ---------- Offers ---------- */
+.offers { background: var(--ivory); }
+.offers__card {
+  position: relative; max-width: 1320px; margin: 0 auto; overflow: hidden;
+  border-radius: var(--radius-lg); background: linear-gradient(130deg, #1f1712, var(--ink) 70%); color: var(--text);
+  box-shadow: inset 0 0 0 10px var(--ink), inset 0 0 0 11px rgba(201, 162, 90, 0.3);
+  min-height: clamp(560px, 66vh, 640px);
+}
+.offers__card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--rule-double); z-index: 2; }
+.offers__slides { position: relative; min-height: inherit; }
+.offer { position: absolute; inset: 0; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; padding: clamp(2rem, 5vw, 4.5rem); opacity: 0; visibility: hidden; transition: opacity var(--dur-slow) var(--ease-out), visibility 0s linear var(--dur-slow); }
+.offer { padding-bottom: calc(clamp(2rem, 5vw, 4.5rem) + 4rem); }
+.offer.is-active { opacity: 1; visibility: visible; transition-delay: 0s; }
+.offer__kicker { font-size: 0.76rem; font-weight: 500; letter-spacing: var(--caps); text-transform: uppercase; color: var(--gold-2); }
+.offer__title { font-family: var(--font-display); font-size: clamp(2.6rem, 1.2rem + 4vw, 5rem); font-weight: 300; line-height: 0.95; margin: 0.8rem 0 1rem; }
+.offer__text { color: var(--text-dim); font-style: italic; font-size: 1.12rem; max-width: 38ch; }
+.offer__badge { display: inline-block; margin-top: 1.6rem; padding: 0.5rem 1.2rem; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--gold-2); letter-spacing: 0.04em; }
+.offer__plate { position: relative; justify-self: center; width: min(400px, 100%); aspect-ratio: 1; }
+.offer.is-active .offer__plate .plate__img { animation: plate-in 1.2s var(--ease-out); }
+.offers__nav { position: absolute; left: clamp(2rem, 5vw, 4.5rem); bottom: clamp(1.4rem, 3vw, 2.4rem); z-index: 3; display: flex; align-items: center; gap: 1rem; }
+.offers__dots { display: flex; gap: 8px; }
+.offers__dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 1px solid var(--gold); background: transparent; transition: background var(--dur-fast), transform var(--dur-fast); }
+.offers__dots button[aria-current='true'] { background: var(--gold); transform: scale(1.2); }
+
+@media (max-width: 980px) {
+  .combos__grid { grid-template-columns: repeat(2, 1fr); }
+  .combo:nth-child(even) { transform: none; }
+  .combo:nth-child(even):hover { transform: translateY(-6px); }
+}
+@media (max-width: 760px) {
+  .strips { flex-direction: column; height: auto; }
+  .strip { flex: none; height: 74px; transition: height 700ms var(--ease-out); }
+  .strip.is-open { height: 340px; }
+  .strip__label { writing-mode: horizontal-tb; transform: none; left: 1.2rem; bottom: auto; top: 50%; translate: 0 -50%; }
+  .reel__track { padding-left: 8vw; --reel-y: -39%; }
+  .reel__pin::before { width: 100%; height: 34%; inset: 0 0 auto 0; background: linear-gradient(180deg, #120d0a 70%, rgba(18, 13, 10, 0)); }
+  .drink { width: 60vw; }
+  .drink__name { font-size: 1.45rem; }
+  .drink__notes { font-size: 0.9rem; line-height: 1.4; }
+  .reel__head { top: 5.6rem; }
+  .offer { grid-template-columns: 1fr; align-content: start; padding-bottom: 6rem; gap: 1rem; }
+  .offer__plate { order: -1; width: 56%; }
+  .offers__card { min-height: 720px; }
+  .combos__grid { grid-template-columns: 1fr; }
+}

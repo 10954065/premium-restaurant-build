@@ -1,0 +1,146 @@
+/* The maison touches: language switch, first-visit welcome, the sommelier's note in the dish dialog,
+   the tasting menu, the gift voucher (and how it prints), and the WhatsApp confirmation. */
+
+/* ---------- EN · FR ---------- */
+.lang { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0.5rem 0 0; font-size: 0.74rem; letter-spacing: 0.2em; }
+.lang a { padding: 0.3rem 0.1rem; border-bottom: 1px solid transparent; text-decoration: none; color: var(--text-dim); transition: color var(--dur-fast), border-color var(--dur-fast); }
+.lang a:hover { color: var(--gold-2); }
+.lang a[aria-current='true'] { color: var(--gold-2); border-bottom-color: var(--gold); }
+.lang span { color: rgba(201, 162, 90, 0.5); }
+.mobile-menu .lang--menu { margin-top: 1.6rem; gap: 0.9rem; letter-spacing: 0.06em; }
+.mobile-menu .lang--menu a { padding: 0.2rem 0; border-bottom: 1px solid transparent; font-family: var(--font-display); font-style: italic; font-size: 1.4rem; }
+.mobile-menu .lang--menu a[aria-current='true'] { border-bottom-color: var(--gold); }
+@media (max-width: 980px) { .nav .lang { display: none; } }
+
+/* ---------- The welcome: the seal over linen, then the house ---------- */
+.welcome { display: none; }
+.is-welcoming .welcome {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 250, 238, 0.55), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(110, 82, 48, 0.08) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(110, 82, 48, 0.07) 0 1px, transparent 1px 4px),
+    radial-gradient(circle, #ebdfc6, #d8c4a0 110%);
+  animation: welcome-out 700ms var(--ease-out) 1.7s forwards;
+}
+.welcome.is-skipping { animation: welcome-out 300ms ease-out forwards; }
+@keyframes welcome-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.welcome__mark { text-align: center; color: var(--text-dark); animation: welcome-in 1s var(--ease-out) 120ms both; }
+@keyframes welcome-in { from { opacity: 0; transform: translateY(12px) scale(0.98); filter: blur(4px); } }
+.welcome__seal {
+  display: block; width: 76px; height: 76px; margin: 0 auto 1.3rem; border-radius: 50%;
+  border: 1px solid var(--gold-deep); box-shadow: inset 0 0 0 6px #e6d8bd, inset 0 0 0 7px rgba(154, 118, 54, 0.6);
+  background: var(--lozenge) center / 16px 16px no-repeat;
+}
+.welcome__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4rem); letter-spacing: 0.5em; margin-right: -0.5em; line-height: 1; }
+.welcome__line { margin-top: 0.8rem; font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--gold-deep); }
+
+/* ---------- The sommelier's note in the dish dialog ---------- */
+.dish-dialog__story { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(201, 162, 90, 0.25); font-size: 1.02rem; }
+.dish-dialog__pairing { margin-top: 0.9rem; }
+.dish-dialog__pair-label { display: block; margin-bottom: 0.15rem; font-style: normal; font-size: 0.7rem; letter-spacing: var(--caps); text-transform: uppercase; color: var(--gold-2); }
+.dish-dialog__pairing b { font-family: var(--font-display); font-style: normal; font-weight: 500; font-size: 1.35rem; color: var(--text); }
+@media (max-width: 820px) { .dish-dialog { overflow-y: auto; } } /* the longer card scrolls on short phones */
+
+/* ---------- Le menu dégustation ---------- */
+.tasting { background: var(--ink); }
+.tasting__card {
+  max-width: 760px; margin: 0 auto; padding: clamp(2.6rem, 6vw, 4.6rem) clamp(1.4rem, 5vw, 4rem);
+  background: var(--paper); color: var(--text-dark); text-align: center;
+  box-shadow:
+    inset 0 0 0 10px var(--paper), inset 0 0 0 11px rgba(154, 118, 54, 0.6),
+    inset 0 0 0 15px var(--paper), inset 0 0 0 16px rgba(154, 118, 54, 0.3),
+    0 60px 120px -40px rgba(0, 0, 0, 0.75);
+}
+.tasting__head .kicker { justify-content: center; }
+.tasting__head .kicker::after { content: ''; width: 40px; height: 1px; background: currentColor; opacity: 0.7; }
+.tasting__head .display { font-size: clamp(2.2rem, 1.2rem + 3vw, 3.6rem); }
+.tasting__intro { margin-top: 1rem; font-style: italic; font-size: 1.12rem; color: var(--text-dark-dim); }
+.tasting__courses { margin: 2.6rem 0 0; display: grid; gap: 1.5rem; }
+.course { display: grid; justify-items: center; gap: 0.05rem; }
+.course + .course::before { content: ''; width: 9px; height: 9px; margin-bottom: 1.3rem; background: var(--lozenge) center / contain no-repeat; opacity: 0.8; }
+.course__num { font-size: 0.7rem; letter-spacing: 0.3em; color: var(--gold-deep); }
+.course__label { font-family: var(--font-display); font-style: italic; font-size: 1.08rem; color: var(--gold-deep); }
+.course__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 1.95rem); line-height: 1.15; }
+.course__line { font-style: italic; color: var(--text-dark-dim); }
+.course__kitchen { margin-top: 0.15rem; font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-dark-dim); }
+.tasting__mignardises { margin-top: 2.2rem; font-style: italic; color: var(--text-dark-dim); }
+.tasting__mignardises span { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-deep); }
+.tasting__price { max-width: 420px; margin: 2.2rem auto 0; padding: 1.2rem 0 1.1rem; border-top: 3px double rgba(29, 24, 19, 0.55); border-bottom: 1px solid var(--line-dark); }
+.tasting__amount { font-family: var(--font-display); font-size: 2.1rem; font-variant-numeric: lining-nums; }
+.tasting__pairing { font-style: italic; color: var(--text-dark-dim); font-variant-numeric: lining-nums; }
+.tasting__terms { margin: 1.2rem auto 1.9rem; max-width: 46ch; font-style: italic; font-size: 0.98rem; color: var(--text-dark-dim); }
+.tasting .btn--gold:hover { color: var(--gold-deep); }
+
+/* ---------- Offrir KORA ---------- */
+.gift { background: var(--ivory); color: var(--text-dark); }
+.gift__grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.gift__form { display: grid; gap: 1.3rem; }
+.gift__form legend { margin-bottom: 0.7rem; padding: 0; font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text-dark-dim); }
+.gift__options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.gift-option {
+  min-height: 56px; padding: 0.6rem; border: 1px solid var(--line-dark); background: transparent; color: var(--text-dark);
+  font-family: var(--font-display); font-size: 1.25rem; line-height: 1.15; font-variant-numeric: lining-nums;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.gift-option:hover { border-color: var(--gold-deep); }
+.gift-option[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--gold-2); }
+.gift__names { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.4rem; }
+.gift .btn--gold:hover { color: var(--gold-deep); }
+
+/* The voucher: cream card stock, a double gold rule, set slightly askew on the table */
+.voucher__card {
+  position: relative; min-height: clamp(340px, 30vw, 420px); padding: clamp(1.8rem, 3.4vw, 2.8rem) clamp(1.4rem, 3vw, 2.6rem);
+  display: grid; align-content: center; justify-items: center; gap: 0.35rem; text-align: center; color: var(--text-dark);
+  background: radial-gradient(120% 90% at 30% 20%, #fffaf0, #f3e9d6 75%);
+  box-shadow: 0 40px 80px -30px rgba(40, 25, 10, 0.5), 0 2px 6px rgba(40, 25, 10, 0.12);
+  transform: rotate(-1.2deg);
+}
+.voucher__card::before, .voucher__card::after { content: ''; position: absolute; pointer-events: none; }
+.voucher__card::before { inset: 10px; border: 1px solid rgba(154, 118, 54, 0.6); }
+.voucher__card::after { inset: 15px; border: 1px solid rgba(154, 118, 54, 0.3); }
+.voucher__brand { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0.42em; margin-right: -0.42em; color: var(--gold-deep); }
+.voucher__brand .logo-mark { box-shadow: inset 0 0 0 3px #fbf4e6, inset 0 0 0 4px rgba(154, 118, 54, 0.55); }
+.voucher__kicker { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--gold-deep); }
+.voucher__value { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.05; font-variant-numeric: lining-nums; }
+.voucher__to { font-family: var(--font-display); font-style: italic; font-size: 1.45rem; }
+.voucher__to.is-pending { color: rgba(29, 24, 19, 0.35); }
+.voucher__msg { max-width: 32ch; margin-top: 0.3rem; font-style: italic; color: var(--text-dark-dim); overflow-wrap: anywhere; }
+.voucher__from { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--gold-deep); }
+.voucher__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 2.2rem; margin: 0.8rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--line-dark); }
+.voucher__meta div { display: grid; }
+.voucher__meta dt { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-dark-dim); }
+.voucher__meta dd { margin: 0; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.06em; font-variant-numeric: lining-nums; }
+.voucher__addr { margin-top: 0.3rem; font-size: 0.78rem; color: var(--text-dark-dim); }
+
+/* Printing the voucher: only the card, flat and in colour */
+@media print {
+  body.is-printing-voucher { background: #fff; }
+  body.is-printing-voucher * { visibility: hidden; }
+  body.is-printing-voucher .voucher, body.is-printing-voucher .voucher * { visibility: visible; }
+  body.is-printing-voucher .voucher { position: fixed; inset: 0; display: grid; place-items: center; }
+  body.is-printing-voucher .voucher__card {
+    width: 190mm; min-height: 120mm; transform: none; box-shadow: none;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}
+
+/* ---------- Confirm on WhatsApp ---------- */
+.btn--whatsapp { --btn-bg: var(--ink); border-color: var(--ink); color: var(--gold-2); }
+.btn--whatsapp:hover { --btn-bg: transparent; color: var(--text-dark); }
+.btn__wa { /* a plain speech bubble: the house style, not the app's logo */
+  width: 16px; height: 16px; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5c3.6 0 6.5 2.5 6.5 5.6S11.6 12.7 8 12.7c-.7 0-1.4-.1-2-.3L2.5 14.5l.9-3.1C2.2 10.4 1.5 8.8 1.5 7.1 1.5 4 4.4 1.5 8 1.5z' fill='none' stroke='%23e6c88a' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.btn--whatsapp:hover .btn__wa { filter: brightness(0.35); }
+.confirm__hint { font-style: italic; font-size: 0.88rem; color: var(--text-dark-dim); }
+
+@media (max-width: 900px) {
+  .gift__grid { grid-template-columns: 1fr; }
+  .voucher { max-width: 560px; width: 100%; justify-self: center; }
+}
+@media (max-width: 560px) {
+  .gift__names { grid-template-columns: 1fr; }
+  .gift-option { font-size: 1.1rem; }
+  .voucher__card { transform: none; min-height: 0; }
+}

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KORA — World Kitchen & Sky Bar · Airport City, Accra</title>
+  <meta name="description" content="KORA is a fictional premium restaurant in Accra: four kitchens (China, Italy, Türkiye, Ghana) and a sky bar. A website demo by Sunleon Router Enterprise." />
+  <meta name="theme-color" content="#0f0d0b" />
+  <meta property="og:title" content="KORA — World Kitchen & Sky Bar" />
+  <meta property="og:description" content="A premium restaurant website concept for Accra, by Sunleon Router Enterprise." />
+  <meta property="og:image" content="images/scenes/og.webp" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="en" href="?lang=en" />
+  <link rel="alternate" hreflang="fr" href="?lang=fr" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/book.css" />
+  <link rel="stylesheet" href="css/booking.css" />
+  <link rel="stylesheet" href="css/maison.css" />
+  <!-- First visit only, and never with reduced motion: decided before paint so the welcome never flashes. -->
+  <script>try{if(!localStorage.getItem('kora-welcomed')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-welcoming')}}catch(e){}</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="welcome" aria-hidden="true" data-welcome>
+    <div class="welcome__mark">
+      <span class="welcome__seal"></span>
+      <p class="welcome__name">KORA</p>
+      <p class="welcome__line" data-i18n="welcome.line">Four kitchens · one table</p>
+    </div>
+  </div>
+
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="#top" aria-label="KORA home" data-i18n-attr="aria-label:nav.home">
+      <span class="logo-mark" aria-hidden="true"></span>KORA
+    </a>
+    <nav class="nav__links" aria-label="Main" data-i18n-attr="aria-label:nav.main">
+      <a href="#menu" data-i18n="nav.menu">Menu</a>
+      <a href="#tasting" data-i18n="nav.tasting">Tasting</a>
+      <a href="#bar" data-i18n="nav.bar">Bar</a>
+      <a href="#nights" data-i18n="nav.nights">Nights</a>
+      <a href="#gift" data-i18n="nav.gift">Gift</a>
+    </nav>
+    <div class="nav__actions">
+      <p class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+        <a href="?lang=en" lang="en" hreflang="en" aria-label="English" data-lang="en">EN</a><span aria-hidden="true">·</span><a href="?lang=fr" lang="fr" hreflang="fr" aria-label="Français" data-lang="fr">FR</a>
+      </p>
+      <a class="btn btn--ghost nav__order" href="#table" data-i18n="nav.setTable">Set your table</a>
+      <a class="btn btn--gold" href="#book"><span data-i18n="nav.book">Book a table</span> <span class="btn__arrow" aria-hidden="true">→</span></a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
+    <a href="#menu" data-i18n="nav.menu">Menu</a><a href="#tasting" data-i18n="nav.tasting">Tasting</a><a href="#table" data-i18n="nav.setTable">Set your table</a><a href="#bar" data-i18n="nav.bar">Bar</a><a href="#kitchen" data-i18n="nav.kitchen">Kitchen</a><a href="#nights" data-i18n="nav.nights">Nights</a><a href="#gift" data-i18n="nav.gift">Gift</a><a href="#book" data-i18n="nav.bookTable">Book a table</a>
+    <p class="lang lang--menu" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+      <a href="?lang=en" lang="en" hreflang="en" data-lang="en">English</a><span aria-hidden="true">·</span><a href="?lang=fr" lang="fr" hreflang="fr" data-lang="fr">Français</a>
+    </p>
+  </div>
+
+  <main id="main">
+    <!-- 1. Hero: the rotating table -->
+    <section class="hero" id="top" aria-label="Signature dishes" data-i18n-attr="aria-label:hero.aria" data-hero>
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="hero.eyebrow">KORA · World Kitchen &amp; Sky Bar · Airport City</span></p>
+        <p class="hero__count"><b data-hero-index>01</b> / <span data-hero-total>08</span><span class="hero__cuisine" data-hero-cuisine>Ghana</span></p>
+        <h1 class="hero__title" data-hero-title>Lobster <em>Jollof</em></h1>
+        <p class="hero__native" data-hero-native>Party jollof</p>
+        <p class="hero__desc" data-hero-desc>Smoky party jollof, chargrilled lobster tail, sweet plantain, house shito.</p>
+        <div class="hero__buy">
+          <span class="hero__price" data-hero-price>GH₵ 890</span>
+          <button class="btn btn--light" type="button" data-hero-view><span data-i18n="hero.view">View the dish</span> <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="hero__controls">
+          <button class="round-btn" type="button" aria-label="Previous dish" data-i18n-attr="aria-label:hero.prev" data-hero-prev>←</button>
+          <div class="hero__dashes" data-hero-dashes></div>
+          <button class="round-btn" type="button" aria-label="Next dish" data-i18n-attr="aria-label:hero.next" data-hero-next>→</button>
+        </div>
+        <p class="hint"><span class="hint__dot"></span><span data-i18n="hero.hint">Drag the table · tap a plate to look closer</span></p>
+      </div>
+      <div class="hero__stage">
+        <div class="table" data-table>
+          <div class="table__top">
+            <svg class="table__strings" viewBox="0 0 100 100" aria-hidden="true" data-strings></svg>
+            <svg class="table__words" viewBox="0 0 100 100" aria-hidden="true">
+              <defs><path id="tableWordPath" d="M50,50 m-21,0 a21,21 0 1,1 42,0 a21,21 0 1,1 -42,0" /></defs>
+              <text><textPath href="#tableWordPath" data-i18n="hero.tableWords">FOUR KITCHENS · ONE TABLE · CHINA · ITALIA · TÜRKİYE · GHANA · </textPath></text>
+            </svg>
+          </div>
+          <div class="table__ring" data-ring></div>
+        </div>
+        <p class="open-pill" data-open-pill><span class="open-pill__dot"></span><span data-open-text data-i18n="hero.checking">Checking hours…</span></p>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker__track" data-ticker></div></div>
+    </section>
+
+    <dialog class="dish-dialog" data-dish-dialog aria-labelledby="dish-dialog-title">
+      <div class="dish-dialog__plate" data-dialog-plate></div>
+      <div class="dish-dialog__body">
+        <p class="eyebrow" data-dialog-cuisine></p>
+        <h2 id="dish-dialog-title" data-dialog-title></h2>
+        <p class="dish-dialog__native" data-dialog-native></p>
+        <p data-dialog-desc></p>
+        <p class="dish-dialog__story" data-dialog-story></p>
+        <p class="dish-dialog__pairing">
+          <span class="dish-dialog__pair-label" data-i18n="dialog.pairing">The sommelier suggests</span>
+          <b data-dialog-pair></b><span class="dish-dialog__pair-note" data-dialog-pair-note></span>
+        </p>
+        <div class="dish-dialog__actions">
+          <span class="hero__price" data-dialog-price></span>
+          <button class="btn btn--gold" type="button" data-dialog-add data-i18n="dialog.add">Add to my table</button>
+        </div>
+      </div>
+      <button class="dish-dialog__close round-btn" type="button" aria-label="Close" data-i18n-attr="aria-label:dialog.close" data-dialog-close>✕</button>
+    </dialog>
+
+    <!-- 2. Set your own table -->
+    <section class="build section" id="table" aria-labelledby="build-title" data-build>
+      <header class="section__head">
+        <p class="kicker" data-i18n="build.kicker">Set your own table</p>
+        <h2 id="build-title" class="display"><span data-i18n="build.title1">Build tonight’s table,</span> <em data-i18n="build.title2">before you arrive.</em></h2>
+        <p class="lede" data-i18n="build.lede">Pick from all four kitchens. Your table carries into your booking as a pre-order, so the first plates land as you sit down.</p>
+      </header>
+      <div class="build__grid">
+        <div class="build__stage">
+          <div class="mini-table" data-mini-table tabindex="0" role="group" aria-label="Your table. Drag it, or use the left and right arrow keys, to turn it." data-i18n-attr="aria-label:build.tableAria">
+            <div class="mini-table__turn" data-mini-turn>
+              <svg class="mini-table__words" viewBox="0 0 100 100" aria-hidden="true">
+                <defs><path id="miniWordPath" d="M50,50 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
+                <text textLength="281" lengthAdjust="spacing"><textPath href="#miniWordPath">KORA · LA TABLE DE CE SOIR · AKWAABA · BON APPÉTIT · TONIGHT’S TABLE · </textPath></text>
+              </svg>
+            </div>
+            <p class="mini-table__empty" data-mini-empty><span data-i18n="build.empty1">Your table is empty.</span><br /><em data-i18n="build.empty2">Tap + to set a plate.</em></p>
+          </div>
+          <div class="mini-table__controls">
+            <button class="round-btn" type="button" aria-label="Turn the table left" data-i18n-attr="aria-label:build.turnLeft" data-turn="-1">↺</button>
+            <p class="mini-table__hint" data-i18n="build.hint">Drag to turn the table</p>
+            <button class="round-btn" type="button" aria-label="Turn the table right" data-i18n-attr="aria-label:build.turnRight" data-turn="1">↻</button>
+          </div>
+        </div>
+        <div class="build__menu">
+          <div class="tabs" role="tablist" aria-label="Kitchens" data-i18n-attr="aria-label:build.kitchens" data-build-tabs></div>
+          <ul class="dish-list" id="build-panel" role="tabpanel" aria-label="Dishes" data-i18n-attr="aria-label:build.dishes" data-build-list></ul>
+        </div>
+        <aside class="ticket" aria-label="Your table" data-i18n-attr="aria-label:build.yourTable" data-ticket>
+          <p class="ticket__title"><span data-i18n="build.yourTable">Your table</span> <span data-ticket-count>0 plates</span></p>
+          <ul class="ticket__lines" data-ticket-lines></ul>
+          <p class="ticket__total"><span data-i18n="build.total">Total</span><b data-ticket-total>GH₵ 0</b></p>
+          <a class="btn btn--gold btn--block" href="#book" data-ticket-go data-i18n="build.go">Order with my booking</a>
+          <button class="ticket__clear" type="button" data-ticket-clear data-i18n="build.clear">Clear table</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. The kitchen -->
+    <section class="kitchen" id="kitchen" aria-labelledby="kitchen-title" data-kitchen>
+      <div class="kitchen__media media" data-kitchen-media></div>
+      <div class="kitchen__overlay">
+        <p class="kicker kicker--light" lang="fr">La Cuisine</p>
+        <h2 id="kitchen-title" class="display display--light" data-kitchen-title>Four kitchens. One fire. Honest ingredients.</h2>
+        <a class="btn btn--light" href="#menu"><span data-i18n="kitchen.cta">See the menu</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <canvas class="embers" data-embers aria-hidden="true"></canvas>
+    </section>
+    <section class="combos section" aria-label="Feasts and sets" data-i18n-attr="aria-label:combos.aria">
+      <div class="combos__grid" data-combos></div>
+    </section>
+
+    <!-- 4. Dining at KORA -->
+    <section class="spaces section" id="spaces" aria-labelledby="spaces-title">
+      <header class="section__head section__head--row">
+        <div>
+          <p class="kicker" data-i18n="spaces.kicker">Dining at KORA</p>
+          <h2 id="spaces-title" class="display"><span data-i18n="spaces.title1">Nine rooms of</span> <em data-i18n="spaces.title2">fire, glass and gold.</em></h2>
+        </div>
+        <p class="lede" data-i18n="spaces.lede">From the sky terrace to the chef’s counter: choose where tonight happens.</p>
+      </header>
+      <div class="strips" data-strips></div>
+    </section>
+
+    <!-- 5. Cocktail reel -->
+    <section class="reel" id="bar" aria-labelledby="reel-title" data-reel>
+      <div class="reel__pin">
+        <header class="reel__head">
+          <p class="kicker kicker--light" data-i18n="bar.kicker">The Sky Bar</p>
+          <h2 id="reel-title" class="reel__title"><span class="reel__typed" data-typed data-i18n="bar.typed">Shaken</span><span class="reel__caret" aria-hidden="true"></span><br /><em data-i18n="bar.golden">golden.</em></h2>
+        </header>
+        <div class="reel__track" data-reel-track></div>
+        <div class="reel__progress"><span data-reel-count>01 / 08</span><div class="reel__bar"><i data-reel-bar></i></div></div>
+        <svg class="ribbon" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true" data-ribbon>
+          <path id="ribbonPath" d="" fill="none" data-ribbon-path />
+          <path class="ribbon__band" d="" data-ribbon-band />
+          <text><textPath href="#ribbonPath" data-ribbon-text></textPath></text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 6. Offers -->
+    <section class="offers section" aria-labelledby="offers-title" data-offers>
+      <h2 id="offers-title" class="sr-only" data-i18n="offers.title">This week’s offers</h2>
+      <div class="offers__card">
+        <div class="offers__slides" data-offer-slides></div>
+        <div class="offers__nav">
+          <button class="round-btn" type="button" aria-label="Previous offer" data-i18n-attr="aria-label:offers.prev" data-offer-prev>←</button>
+          <div class="offers__dots" data-offer-dots></div>
+          <button class="round-btn" type="button" aria-label="Next offer" data-i18n-attr="aria-label:offers.next" data-offer-next>→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. The menu book -->
+    <section class="menu-book" id="menu" aria-labelledby="menu-title" data-book>
+      <div class="menu-book__pin">
+        <header class="section__head section__head--center">
+          <p class="kicker kicker--light" lang="fr">La Carte</p>
+          <h2 id="menu-title" class="display display--light" data-i18n="menu.title">Open the book.</h2>
+        </header>
+        <div class="book" data-book-stage><div class="book__inner" data-book-inner></div></div>
+        <nav class="chips" data-book-chips aria-label="Menu chapters" data-i18n-attr="aria-label:menu.chapters"></nav>
+      </div>
+    </section>
+
+    <!-- 8. The tasting menu: courses without prices, one price at the foot, as a printed carte -->
+    <section class="tasting section" id="tasting" aria-labelledby="tasting-title" data-tasting>
+      <div class="tasting__card">
+        <header class="tasting__head">
+          <p class="kicker" lang="fr" data-i18n="tasting.kicker">Menu dégustation</p>
+          <h2 id="tasting-title" class="display"><span data-i18n="tasting.title1">Seven courses,</span> <em data-i18n="tasting.title2">four kitchens.</em></h2>
+          <p class="tasting__intro" data-i18n="tasting.intro">The chef’s journey from Accra to Beijing and back, one plate at a time.</p>
+        </header>
+        <ol class="tasting__courses" data-tasting-courses></ol>
+        <p class="tasting__mignardises" data-tasting-mignardises></p>
+        <div class="tasting__price" data-tasting-price></div>
+        <p class="tasting__terms" data-i18n="tasting.terms">Tuesday to Saturday from 7 pm · allow two and a half hours · served to the whole table</p>
+        <a class="btn btn--gold" href="#book"><span data-i18n="tasting.cta">Reserve the tasting</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 9. Fire & Flame -->
+    <section class="stations section" aria-labelledby="stations-title" data-stations>
+      <div class="stations__marquee" aria-hidden="true"><div data-stations-marquee></div></div>
+      <header class="section__head section__head--center">
+        <p class="kicker" data-i18n="stations.kicker">Two stations, one frame</p>
+        <h2 id="stations-title" class="display"><span data-i18n="stations.fire">Fire</span> <em>&amp;</em> <span data-i18n="stations.flame">Flame</span></h2>
+      </header>
+      <div class="wipe" data-wipe>
+        <div class="wipe__pane wipe__pane--right media" data-wipe-right></div>
+        <div class="wipe__pane wipe__pane--left media" data-wipe-left></div>
+        <div class="wipe__label wipe__label--left" data-wipe-label-left></div>
+        <div class="wipe__label wipe__label--right" data-wipe-label-right></div>
+        <div class="wipe__handle" role="slider" tabindex="0" aria-label="Compare the wok and the oven" data-i18n-attr="aria-label:stations.compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-wipe-handle><span>⟷</span></div>
+      </div>
+      <div class="stations__cta"><a class="btn btn--gold" href="#book"><span data-i18n="stations.cta">Book a reservation</span> <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <!-- 10. Every night has a mood -->
+    <section class="nights" id="nights" aria-labelledby="nights-title" data-nights>
+      <header class="section__head">
+        <p class="kicker kicker--light" data-i18n="nights.kicker">At the bar this week</p>
+        <h2 id="nights-title" class="display display--light"><span data-i18n="nights.title1">Every night has</span> <em data-i18n="nights.title2">a mood.</em></h2>
+      </header>
+      <div class="nights__viewport"><div class="nights__track" data-nights-track></div></div>
+    </section>
+
+    <!-- 11. Booking -->
+    <section class="booking section" id="book" aria-labelledby="book-title" data-booking>
+      <div class="booking__card">
+        <div class="booking__visual media" data-booking-visual>
+          <div class="booking__cover">
+            <p class="kicker kicker--light" lang="fr">Réservations</p>
+            <h2 id="book-title" class="display display--light" data-i18n="booking.title">Book a table.</h2>
+          </div>
+          <div class="booking__ticket" data-booking-ticket></div>
+        </div>
+        <form class="booking__form" novalidate data-booking-form>
+          <fieldset class="booking__part" tabindex="-1" data-field="date">
+            <legend><i>I</i><span data-i18n="booking.day">The day</span></legend>
+            <div class="cal">
+              <div class="cal__head">
+                <button type="button" class="round-btn" aria-label="Earlier days" data-i18n-attr="aria-label:booking.earlier" data-cal-prev>←</button>
+                <p class="cal__month" aria-live="polite" data-cal-month></p>
+                <button type="button" class="round-btn" aria-label="Later days" data-i18n-attr="aria-label:booking.later" data-cal-next>→</button>
+              </div>
+              <div class="cal__grid" data-days></div>
+            </div>
+            <p class="field-error" aria-live="polite" data-error="date"></p>
+          </fieldset>
+          <fieldset class="booking__part" tabindex="-1" data-field="time">
+            <legend><i>II</i><span data-i18n="booking.hour">The hour</span></legend>
+            <div class="services" data-times></div>
+            <p class="field-error" aria-live="polite" data-error="time"></p>
+          </fieldset>
+          <fieldset class="booking__part">
+            <legend><i>III</i><span data-i18n="booking.where">Where you’ll sit</span></legend>
+            <div class="zones" data-zones></div>
+          </fieldset>
+          <fieldset class="booking__part" tabindex="-1" data-field="guests">
+            <legend><i>IV</i><span data-i18n="booking.party">The party</span></legend>
+            <div class="party">
+              <div class="stepper">
+                <button type="button" class="round-btn" aria-label="Fewer guests" data-i18n-attr="aria-label:booking.fewer" data-guests-minus>−</button>
+                <output data-guests aria-live="polite">2</output>
+                <button type="button" class="round-btn" aria-label="More guests" data-i18n-attr="aria-label:booking.more" data-guests-plus>+</button>
+                <span class="stepper__unit" data-guests-unit>guests</span>
+              </div>
+              <div class="occasions" role="group" aria-label="The occasion, if there is one" data-i18n-attr="aria-label:booking.occasions" data-occasions></div>
+            </div>
+            <p class="booking__large" data-large-party hidden data-i18n="booking.large">For nine or more, our events team will call you to plan the evening.</p>
+            <p class="field-error" aria-live="polite" data-error="guests"></p>
+          </fieldset>
+          <fieldset class="booking__part">
+            <legend><i>V</i><span data-i18n="booking.details">Your details</span></legend>
+            <div class="booking__row">
+              <label class="field"><span data-i18n="booking.name">Name</span><input name="name" autocomplete="name" maxlength="60" required aria-describedby="err-name" /><small class="field-error" id="err-name" aria-live="polite" data-error="name"></small></label>
+              <label class="field"><span data-i18n="booking.phone">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="024 123 4567" maxlength="20" required aria-describedby="err-phone" /><small class="field-error" id="err-phone" aria-live="polite" data-error="phone"></small></label>
+            </div>
+            <label class="field field--area"><span><span data-i18n="booking.requests">Special requests</span> <em data-i18n="booking.optional">· optional</em></span><textarea name="notes" rows="2" maxlength="300" placeholder="Allergies, a high chair, a cake for the table…" data-i18n-attr="placeholder:booking.notesPh" aria-describedby="err-notes"></textarea><small class="field-error" id="err-notes" aria-live="polite" data-error="notes"></small></label>
+          </fieldset>
+          <p class="booking__preorder" data-preorder hidden></p>
+          <button class="btn btn--gold btn--block" type="submit" data-submit><span data-i18n="booking.submit">Request my table</span> <span aria-hidden="true">→</span></button>
+          <p class="sr-only" role="status" data-booking-status></p>
+          <ul class="house-notes" data-house-notes></ul>
+          <p class="booking__note" data-i18n="booking.note">Demo only: requests aren’t sent anywhere.</p>
+        </form>
+        <div class="booking__confirm" tabindex="-1" hidden data-booking-confirm></div>
+      </div>
+    </section>
+
+    <!-- 12. Offrir KORA: a printable gift voucher -->
+    <section class="gift section" id="gift" aria-labelledby="gift-title" data-gift>
+      <header class="section__head section__head--center">
+        <p class="kicker" lang="fr">Offrir KORA</p>
+        <h2 id="gift-title" class="display"><span data-i18n="gift.title1">Give an evening</span> <em data-i18n="gift.title2">at KORA.</em></h2>
+        <p class="lede" data-i18n="gift.lede">A dinner, the tasting menu or an amount of your choosing, on a card you can print tonight.</p>
+      </header>
+      <div class="gift__grid">
+        <form class="gift__form" novalidate data-gift-form>
+          <fieldset>
+            <legend data-i18n="gift.choose">The gift</legend>
+            <div class="gift__options" data-gift-options></div>
+          </fieldset>
+          <div class="gift__names">
+            <label class="field"><span data-i18n="gift.to">For</span><input name="to" maxlength="40" autocomplete="off" placeholder="Their name" data-i18n-attr="placeholder:gift.toPh" /></label>
+            <label class="field"><span data-i18n="gift.fromLabel">From</span><input name="from" maxlength="40" autocomplete="name" placeholder="Your name" data-i18n-attr="placeholder:gift.fromPh" /></label>
+          </div>
+          <label class="field field--area"><span data-i18n="gift.message">A few words</span><textarea name="message" rows="3" maxlength="160" placeholder="Happy birthday. Dinner is on me." data-i18n-attr="placeholder:gift.messagePh"></textarea></label>
+          <button class="btn btn--gold btn--block" type="button" data-gift-print><span data-i18n="gift.print">Print the voucher</span> <span aria-hidden="true">→</span></button>
+          <p class="booking__note" data-i18n="gift.note">Demo only: a real voucher is issued once it is paid for.</p>
+        </form>
+        <div class="voucher" role="group" aria-label="Gift voucher preview" data-i18n-attr="aria-label:gift.preview" data-voucher></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <p class="footer__logo"><span class="logo-mark" aria-hidden="true"></span>KORA</p>
+      <p data-footer-address>Level 12, Airport City, Accra</p>
+      <ul class="footer__hours" data-footer-hours></ul>
+    </div>
+    <div class="footer__pitch">
+      <p class="kicker kicker--light" data-i18n="footer.kicker">Own a restaurant?</p>
+      <p class="footer__pitch-title" data-i18n="footer.title">Want a website like this for your restaurant?</p>
+      <a class="btn btn--gold" href="#" data-agency-link target="_blank" rel="noopener"><span data-i18n="footer.cta">Talk to Sunleon Router Enterprise</span> <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="footer__legal"><span data-i18n="footer.legal1">KORA is a fictional restaurant: a design concept by</span> <a href="#" data-agency-link target="_blank" rel="noopener">Sunleon Router Enterprise</a><span data-i18n="footer.legal2">, Accra. Names, menus and prices are illustrative. Photos are by Wikimedia Commons photographers, cropped and colour-graded for this demo; they are not KORA's dishes or rooms.</span></p>
+    <details class="footer__credits">
+      <summary data-i18n="footer.credits">Photo credits</summary>
+      <ol data-photo-credits></ol>
+    </details>
+  </footer>
+
+  <a class="demo-badge" href="#" data-agency-link target="_blank" rel="noopener">
+    <span class="demo-badge__dot"></span><span data-i18n="badge.demo">Demo by Sunleon · </span><b data-i18n="badge.cta">Get this for your restaurant</b>
+  </a>
+</body>
+</html>
